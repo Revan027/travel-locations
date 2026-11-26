@@ -1,11 +1,11 @@
-<div class="measure-modal" >
+<div class="measure-modal" [class.hide]="isActiveModuleMeasure() == undefined" [class.open]="isActiveModuleMeasure()" [class.close]="isActiveModuleMeasure() == false">
     <ion-row class="ion-margin-bottom ion-align-items-center">
         <ion-col size="auto">
             <span class="text-info--8A94A3">À vol d'oiseau</span>
         </ion-col>
 
          <ion-col class="ion-text-right color-2b3a4e">
-           <span class="material-icons close-icon">close</span>
+           <span class="material-icons close-icon" (click)="onDisabledCreationLocation()">close</span>
         </ion-col>
     </ion-row>
 

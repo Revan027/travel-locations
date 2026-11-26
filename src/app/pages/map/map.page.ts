@@ -25,8 +25,7 @@ import { MeasureModalComponent } from 'src/app/components/measure-modal/measure-
 })
 export class MapPage {
 
-  isActiveModuleMeasure = signal<boolean>(false);
-
+  isActiveModuleMeasure: Signal<boolean | undefined>;
   position: Signal<Position>;
   user: Signal<User>;
   islocatingUsers: Signal<boolean>;
@@ -43,7 +42,8 @@ export class MapPage {
   {
     this.user = this.authService.user;
     this.position = this.geolocalisationService.position;
-    this.islocatingUsers = this.mapService.islocatingUsers;
+    this.islocatingUsers = this.mapService.islocatingUsers; 
+    this.isActiveModuleMeasure = this.mapService.isActiveModuleMeasure;
 
     // abonnement au changement de lieux
     this.locationService.locationsChanged$
@@ -84,10 +84,6 @@ export class MapPage {
   }
 
   onActiveModuleMeasure(){
-    this.setIsActiveModuleMeasure(!this.isActiveModuleMeasure());
-  }
-
-  setIsActiveModuleMeasure(value: boolean){
-    this.isActiveModuleMeasure.set(value);
+    this.mapService.setIsActiveModuleMeasure(true);
   }
 }

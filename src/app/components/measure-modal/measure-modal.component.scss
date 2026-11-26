@@ -1,7 +1,6 @@
 .measure-modal {
     position: absolute;
     z-index: 1000;   
-    bottom: -100px;              // au-dessus de Leaflet (~700), sous les overlays Ionic
     flex-direction: column;
     width: 90%;
     padding: 20px;
@@ -11,10 +10,24 @@
     border-radius: var(--app-card-radius);
     box-shadow: var(--color-00000033);
     color: white;
-    animation: measure-modal 0.4s 0s forwards;
     left: 50%;
+    bottom: -200px;
     transform: translateX(-50%);
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    &.close{
+        display: block;
+        animation: measure-modal-close 0.4s 0s forwards;
+    }
+
+    &.open{ 
+        display: block;
+        animation: measure-modal-open 0.4s 0s forwards;
+    }
+
+    &.hide{
+       display: none;
+    }
 
     .measure-step{
         background: var( --color-EDEBF4);
@@ -40,11 +53,21 @@
     }
 }
 
-@keyframes measure-modal {
+@keyframes measure-modal-open {
    0% { 
-      bottom: -100px;  ;
+      bottom: -200px;
    }
    100% { 
       bottom: 100px;  
+   }
+}
+
+@keyframes measure-modal-close {
+   0% { 
+      bottom: 100px;
+   }
+   100% { 
+      bottom: -300px; 
+      display: none; 
    }
 }

@@ -3,7 +3,7 @@ import * as L from 'leaflet';
 import { Position } from '../models/Position';
 import { Router } from '@angular/router';
 import { LocationService } from './location.service';
-import { Location, LocationMap } from '../models/Location';
+import { LocationMap } from '../models/Location';
 import { GeolocalisationService } from './geolocalisation.service';
 import { MarkerFactoryService } from './marker-factory.service';
 import { UserGeolocalisationService } from './user.geolocalisation.service';
@@ -21,8 +21,10 @@ import { Cluster, ClusterMap } from '../models/Cluster';
 export class MapService {
 
     _islocatingUsers = signal<boolean>(false);
+    _isActiveModuleMeasure = signal<boolean | undefined>(undefined);
 
     islocatingUsers = this._islocatingUsers.asReadonly();
+    isActiveModuleMeasure = this._isActiveModuleMeasure.asReadonly();
 
     readonly clusters: Signal<Cluster[]>;
 
@@ -465,5 +467,9 @@ export class MapService {
 
     setIslocatingUsers(value: boolean){
         this._islocatingUsers.set(value );
+    }
+
+    setIsActiveModuleMeasure(value: boolean){
+        this._isActiveModuleMeasure.set(value);
     }
 }

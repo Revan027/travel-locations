@@ -1,11 +1,7 @@
-import { Component, HostListener, Signal, signal, WritableSignal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, Signal } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
-import { PhotonKomootFeature, PhotonKomootResult } from 'src/app/models/PhotonKomootResult';
-import { Position } from 'src/app/models/Position';
 import { MapService } from 'src/app/services/map.service';
-import { PhotonKomootService } from 'src/app/services/photon-komoot.service';
-import { LoaderComponent } from '../loader.component';
+
 
 @Component({
   standalone: true,
@@ -15,14 +11,13 @@ import { LoaderComponent } from '../loader.component';
   styleUrls: ['measure-modal.component.scss'],
 })
 export class MeasureModalComponent {
-  
+  isActiveModuleMeasure: Signal<boolean | undefined>;
 
-  constructor(private mapService: MapService, private photonKomootService: PhotonKomootService) {
-
+  constructor(private mapService: MapService) {
+    this.isActiveModuleMeasure = this.mapService.isActiveModuleMeasure;
   }
 
-  ngOnInit() {
+  onDisabledCreationLocation(){
+    this.mapService.setIsActiveModuleMeasure(false);
   }
-
- 
 }
