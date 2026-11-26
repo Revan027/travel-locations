@@ -1,4 +1,4 @@
-import { Component, Signal } from '@angular/core';
+import { Component, signal, Signal } from '@angular/core';
 import { MapService } from 'src/app/services/map.service';
 import { Position } from 'src/app/models/Position';
 import { FormGroup } from '@angular/forms';
@@ -13,16 +13,19 @@ import { PhotonKomootService } from 'src/app/services/photon-komoot.service';
 import { ClusterService } from 'src/app/services/cluster.service';
 import { LocationService } from 'src/app/services/location.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MeasureModalComponent } from 'src/app/components/measure-modal/measure-modal.component';
 
 
 @Component({
   standalone: true,
-  imports: [IonicModule, LocationModalFilterComponent, AuthStatusComponent, ApiSearchModalComponent],
+  imports: [IonicModule, LocationModalFilterComponent, AuthStatusComponent, ApiSearchModalComponent, MeasureModalComponent],
   selector: 'app-map',
   templateUrl: 'map.page.html',
   styleUrls: ['map.page.scss'],
 })
 export class MapPage {
+
+  isActiveModuleMeasure = signal<boolean>(false);
 
   position: Signal<Position>;
   user: Signal<User>;
@@ -48,7 +51,6 @@ export class MapPage {
       .subscribe(async () => {
         this.clusterService.setCacheClusters(await this.clusterService.getAll());    
         this.mapService.refreshMap();
-
       }
     );
   }
@@ -79,5 +81,13 @@ export class MapPage {
 
   onOpenSearchModal(){
     this.photonKomootService.updateDisplayModal();
+  }
+
+  onActiveModuleMeasure(){
+    this.setIsActiveModuleMeasure(!this.isActiveModuleMeasure());
+  }
+
+  setIsActiveModuleMeasure(value: boolean){
+    this.isActiveModuleMeasure.set(value);
   }
 }

@@ -147,6 +147,10 @@ ion-popover{
   height: 100%;
   width: 100%;
 
+  .leaflet-control-attribution {
+    display: none;
+  }
+  
   .leaflet-tile {
     border: 0px solid transparent;
   }

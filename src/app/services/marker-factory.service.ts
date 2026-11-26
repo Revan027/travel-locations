@@ -36,7 +36,7 @@ export class MarkerFactoryService {
           </div>
 
           <div class="user-card-content current-text">
-            <div class="color-e05e2f material-icons">schedule</div>
+            <div class="color-d65d2c material-icons">schedule</div>
 
             <div>
               Dernier relevé :  <b>${moment(userGeolocalisation.lastUpdateGeoloc.toDate()).format("DD/MM/YYYY à HH[h]mm")}</b>
