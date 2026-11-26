@@ -14,39 +14,36 @@
     </ion-buttons>
   </ion-toolbar>  
 
-  @if(!isActiveModuleMeasure()){
-    <ion-fab-button class="btn-refresh btn-2b3a4e" size="small" expand="block" (click)="onRefreshPosition()" [disabled]="islocatingUsers() || !user().isAuthenticated">
-      @if(islocatingUsers()){
-        <ion-spinner name="dots"></ion-spinner>
-      }
-      @else{
-        <span class="material-icons-outlined">my_location</span>
-      }
-    </ion-fab-button>
+  <ion-fab-button class="btn-refresh btn-2b3a4e" size="small" expand="block" [class.d-none]="isActiveModuleMeasure()" (click)="onRefreshPosition()" [disabled]="islocatingUsers() || !user().isAuthenticated">
+    @if(islocatingUsers()){
+      <ion-spinner name="dots"></ion-spinner>
+    }
+    @else{
+      <span class="material-icons-outlined">my_location</span>
+    }
+  </ion-fab-button>
 
-    <ion-fab-button class="btn-measure btn-2b3a4e" size="small" expand="block" (click)="onActiveModuleMeasure()">
-      <span class="material-icons-outlined">straighten</span>
-    </ion-fab-button>
+  <ion-fab-button class="btn-measure btn-2b3a4e" size="small" [class.d-none]="isActiveModuleMeasure()" expand="block" (click)="onActiveModuleMeasure()">
+    <span class="material-icons-outlined">straighten</span>
+  </ion-fab-button>
 
-    <ion-fab-button class="btn-filters btn-2b3a4e" size="small" id="modal-filters" expand="block">
-      <ion-icon size="small" name="filter-outline"></ion-icon>
-    </ion-fab-button> 
-    
-    <ion-fab-button class="btn-api-search-modal btn-2b3a4e" size="small" expand="block" (click)="onOpenSearchModal()">
-      <ion-icon name="search-outline"></ion-icon>
-    </ion-fab-button>
-  } 
+  <ion-fab-button class="btn-filters btn-2b3a4e" size="small" [class.d-none]="isActiveModuleMeasure()" expand="block" id="modal-filters">
+    <ion-icon size="small" name="filter-outline"></ion-icon>
+  </ion-fab-button> 
+  
+  <ion-fab-button class="btn-api-search-modal btn-2b3a4e" [class.d-none]="isActiveModuleMeasure()" size="small" expand="block" (click)="onOpenSearchModal()">
+    <ion-icon name="search-outline"></ion-icon>
+  </ion-fab-button>
+   
 </ion-header>
 
 <ion-content [fullscreen]="true">  
-  @if(!isActiveModuleMeasure()){
-    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-      <ion-fab-button class="btn-add btn-2b3a4e" size="large" (click)="onActiveCreationLocation()">
-        <ion-icon name="add"></ion-icon>
-      </ion-fab-button>
-    </ion-fab>
-  }
-  
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" [class.d-none]="isActiveModuleMeasure()">
+    <ion-fab-button class="btn-add btn-2b3a4e" size="large" (click)="onActiveCreationLocation()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
   <app-api-search-modal></app-api-search-modal>
 
   <app-measure-modal></app-measure-modal>
