@@ -11,11 +11,20 @@
 
     <ion-row class="ion-margin-bottom ion-align-items-center">
         <ion-col size="6">
-            <span class="large-unit"> - km</span>
+            <span class="large-unit">
+                @if(measureResult().distance == undefined){
+                    -
+                }
+                @else{
+                    {{(measureResult().distance == undefined ? "-" : measureResult().distance ) | number:'1.1-1' }}
+                }
+                
+                {{measureResult().unitDistance}}
+            </span>
         </ion-col>
 
         <ion-col class="ion-text-right" size="6">
-            <ion-button class="button-main--light">
+            <ion-button class="button-main--light" (click)="onRemoveResult()">
                 <span class="material-icons">restart_alt</span> Effacer
             </ion-button>
         </ion-col>
@@ -29,7 +38,12 @@
                 </ion-col>
 
                 <ion-col>
-                    <span class="meta-data">Touchez la carte</span>
+                    @if(measureResult().startCoordinate == undefined && measureResult().endCoordinate == undefined){
+                        <span class="meta-data">Touchez la carte</span>
+                    }
+                    @else {
+                        <span class="meta-data">{{measureResult().startCoordinate?.lat}}, {{measureResult().startCoordinate?.lng}}</span>
+                    }                
                 </ion-col>
              </ion-row>
         </ion-col>
@@ -41,10 +55,17 @@
                 </ion-col>
 
                 <ion-col>
-                    <span class="meta-data">En attente du point A</span>
+                    @if(measureResult().startCoordinate == undefined && measureResult().endCoordinate == undefined){
+                        <span class="meta-data">En attente du point A</span>
+                    }
+                    @else if(measureResult().startCoordinate != undefined && measureResult().endCoordinate == undefined){
+                        <span class="meta-data">Touchez la carte</span>
+                    }
+                    @else {
+                        <span class="meta-data">{{measureResult().endCoordinate?.lat}}, {{measureResult().endCoordinate?.lng}}</span>
+                    }
                 </ion-col>
-             </ion-row>
-             
+            </ion-row>        
         </ion-col>
     </ion-row>
 </div>

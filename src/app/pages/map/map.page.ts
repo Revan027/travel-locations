@@ -14,6 +14,7 @@ import { ClusterService } from 'src/app/services/cluster.service';
 import { LocationService } from 'src/app/services/location.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MeasureModalComponent } from 'src/app/components/measure-modal/measure-modal.component';
+import { MeasureService } from 'src/app/services/measure.service';
 
 
 @Component({
@@ -37,13 +38,14 @@ export class MapPage {
     private geolocalisationService: GeolocalisationService,
     private locationService: LocationService,
     private clusterService: ClusterService,
+    private measureService: MeasureService,
     private authService: AuthentificationService,
     private photonKomootService: PhotonKomootService)
   {
     this.user = this.authService.user;
     this.position = this.geolocalisationService.position;
     this.islocatingUsers = this.mapService.islocatingUsers; 
-    this.isActiveModuleMeasure = this.mapService.isActiveModuleMeasure;
+    this.isActiveModuleMeasure = this.measureService.isActiveModuleMeasure;
 
     // abonnement au changement de lieux
     this.locationService.locationsChanged$
@@ -84,6 +86,6 @@ export class MapPage {
   }
 
   onActiveModuleMeasure(){
-    this.mapService.setIsActiveModuleMeasure(true);
+    this.measureService.init();
   }
 }

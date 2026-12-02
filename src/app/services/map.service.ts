@@ -21,10 +21,8 @@ import { Cluster, ClusterMap } from '../models/Cluster';
 export class MapService {
 
     _islocatingUsers = signal<boolean>(false);
-    _isActiveModuleMeasure = signal<boolean | undefined>(undefined);
 
     islocatingUsers = this._islocatingUsers.asReadonly();
-    isActiveModuleMeasure = this._isActiveModuleMeasure.asReadonly();
 
     readonly clusters: Signal<Cluster[]>;
 
@@ -258,6 +256,10 @@ export class MapService {
         }
     } 
 
+    getMap(){
+        return this.map;
+    }
+
     getVisibilitiesCluster(){
         // on définit quel cluster sont visible ou non. si les coordonnée du cluster sont dans les coordonnées de la fenètre alors il est visible.
         this.visibleClusters = Object.values(this.clusters()).filter((item: ClusterMap) => this.map.getBounds().intersects(this.getBounds(item)));
@@ -467,9 +469,5 @@ export class MapService {
 
     setIslocatingUsers(value: boolean){
         this._islocatingUsers.set(value );
-    }
-
-    setIsActiveModuleMeasure(value: boolean){
-        this._isActiveModuleMeasure.set(value);
     }
 }

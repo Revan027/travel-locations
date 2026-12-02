@@ -12,15 +12,15 @@ ion-button.button-main--light {
     --border-radius: 10px;
     --border-style: none;
     --box-shadow: var(--color-box-shadow);
-    --padding-start: 25px;
-    --padding-end: 25px;
-    --padding-top: 25px;
-    --padding-bottom: 25px;
+    --padding-start: 15px;
+    --padding-end: 15px;
+    --padding-top: 15px;
+    --padding-bottom: 15px;
      
     &::part(native){
         font-family: var(--ion-font-family);
         font-weight: bold; 
-        font-size: var(--font-size-base);
+        font-size: var(--font-size-xs);
     } 
     
 }
