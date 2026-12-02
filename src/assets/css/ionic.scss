@@ -178,7 +178,8 @@ ion-popover{
 
   .custom-marker {   
     &.user{
-      span{ z-index: 9999!important;
+      span{ 
+        z-index: 9999!important;
         background: var(--color-2b3a4e);
         border-radius: 50%;
         padding: 7px;
@@ -198,6 +199,39 @@ ion-popover{
           color: var(--color-2b3a4e);
           left: 50%;
           transform: translate(-50%, 6px);
+        }
+      }
+    }
+
+    &.measure{
+      span{ 
+        text-align: center;
+        z-index: 9999 !important;
+        background: var(--color-2b3a4e);
+        border-radius: 50%;
+        font-size: var(--font-size-xs) !important;
+        z-index: 9999 !important;
+        font-weight: bold;
+        color: white;
+        position: relative;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+
+        &::after{
+          position: absolute;
+          content: "arrow_drop_down";
+          font-family: "Material Icons";
+          font-size: 35px;
+          line-height: 1;
+          -webkit-font-smoothing: antialiased;
+          color: var(--color-2b3a4e);
+          left: 50%;
+          transform: translate(-50%, 18px);
+          bottom: 0;
         }
       }
     }

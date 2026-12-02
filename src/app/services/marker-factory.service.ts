@@ -45,6 +45,18 @@ export class MarkerFactoryService {
         </div>`, {className: "user-popup"});
   }
 
+  buildMeasureMarker(letter: string, latLng: L.LatLng){
+    const monIcon = L.divIcon({
+      html: `<span>${letter}</span>`,
+      iconAnchor: [20, 20],
+      iconSize: [20, 20],
+      popupAnchor: [0, -20],
+      className: 'custom-marker measure'
+    });
+
+    return L.marker([latLng.lat, latLng.lng], {icon: monIcon, zIndexOffset: 1000});
+  }
+
   buildLocationMarker(location: LocationMap){
     const locationIcon = L.divIcon({
       html: `<span class="material-icons">${location.typeIcon}</span>`,

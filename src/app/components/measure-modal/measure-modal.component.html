@@ -18,7 +18,7 @@
                 @else{
                     {{(measureResult().distance == undefined ? "-" : measureResult().distance ) | number:'1.1-1' }}
                 }
-                
+
                 {{measureResult().unitDistance}}
             </span>
         </ion-col>
@@ -42,7 +42,7 @@
                         <span class="meta-data">Touchez la carte</span>
                     }
                     @else {
-                        <span class="meta-data">{{measureResult().startCoordinate?.lat}}, {{measureResult().startCoordinate?.lng}}</span>
+                        <span class="meta-data">{{measureResult().startCoordinate?.lat}} <br/> {{measureResult().startCoordinate?.lng}}</span>
                     }                
                 </ion-col>
              </ion-row>
@@ -62,7 +62,7 @@
                         <span class="meta-data">Touchez la carte</span>
                     }
                     @else {
-                        <span class="meta-data">{{measureResult().endCoordinate?.lat}}, {{measureResult().endCoordinate?.lng}}</span>
+                        <span class="meta-data">{{measureResult().endCoordinate?.lat}} <br/> {{measureResult().endCoordinate?.lng}}</span>
                     }
                 </ion-col>
             </ion-row>        
