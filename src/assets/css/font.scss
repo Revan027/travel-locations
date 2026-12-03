@@ -47,6 +47,13 @@
   color: var(--color-2b3a4e)!important; 
 }
 
+.large-unit{
+  font-size: var(--font-size-3xl);
+  font-family: var(--ion-font-family);
+  font-weight: bold;
+  color: var(--color-2b3a4e);
+}
+
 .title,
 .title--white{
   font-family: var(--ion-font-family);
@@ -105,12 +112,6 @@
   color: var(--color-8A94A3); 
 }
 
-
-.text-marker-info{
-  display: inline-block;
-  font-size: var(--font-size-sm);
-  text-wrap: nowrap;
-  position: absolute;
-  top: 5px;
-  left: 35px;
+.close-icon{
+  font-size:  var(--font-size-3xl);
 }

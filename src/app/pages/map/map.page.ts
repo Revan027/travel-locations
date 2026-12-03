@@ -1,4 +1,4 @@
-import { Component, Signal } from '@angular/core';
+import { Component, signal, Signal } from '@angular/core';
 import { MapService } from 'src/app/services/map.service';
 import { Position } from 'src/app/models/Position';
 import { FormGroup } from '@angular/forms';
@@ -13,17 +13,20 @@ import { PhotonKomootService } from 'src/app/services/photon-komoot.service';
 import { ClusterService } from 'src/app/services/cluster.service';
 import { LocationService } from 'src/app/services/location.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MeasureModalComponent } from 'src/app/components/measure-modal/measure-modal.component';
+import { MeasureService } from 'src/app/services/measure.service';
 
 
 @Component({
   standalone: true,
-  imports: [IonicModule, LocationModalFilterComponent, AuthStatusComponent, ApiSearchModalComponent],
+  imports: [IonicModule, LocationModalFilterComponent, AuthStatusComponent, ApiSearchModalComponent, MeasureModalComponent],
   selector: 'app-map',
   templateUrl: 'map.page.html',
   styleUrls: ['map.page.scss'],
 })
 export class MapPage {
 
+  isActiveModuleMeasure: Signal<boolean | undefined>;
   position: Signal<Position>;
   user: Signal<User>;
   islocatingUsers: Signal<boolean>;
@@ -35,12 +38,14 @@ export class MapPage {
     private geolocalisationService: GeolocalisationService,
     private locationService: LocationService,
     private clusterService: ClusterService,
+    private measureService: MeasureService,
     private authService: AuthentificationService,
     private photonKomootService: PhotonKomootService)
   {
     this.user = this.authService.user;
     this.position = this.geolocalisationService.position;
-    this.islocatingUsers = this.mapService.islocatingUsers;
+    this.islocatingUsers = this.mapService.islocatingUsers; 
+    this.isActiveModuleMeasure = this.mapService.isActiveModuleMeasure;
 
     // abonnement au changement de lieux
     this.locationService.locationsChanged$
@@ -48,7 +53,6 @@ export class MapPage {
       .subscribe(async () => {
         this.clusterService.setCacheClusters(await this.clusterService.getAll());    
         this.mapService.refreshMap();
-
       }
     );
   }
@@ -79,5 +83,9 @@ export class MapPage {
 
   onOpenSearchModal(){
     this.photonKomootService.updateDisplayModal();
+  }
+
+  onActiveModuleMeasure(){
+    this.measureService.init();
   }
 }
