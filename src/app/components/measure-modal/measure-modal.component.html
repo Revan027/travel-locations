@@ -1,9 +1,5 @@
 <div class="measure-modal" [class.hide]="isActiveModuleMeasure() == undefined" [class.open]="isActiveModuleMeasure()" [class.close]="isActiveModuleMeasure() == false">
-    <ion-row class="ion-margin-bottom ion-align-items-center">
-        <ion-col size="auto">
-            <span class="text-info--8A94A3">À vol d'oiseau</span>
-        </ion-col>
-
+    <ion-row class="ion-align-items-center">
          <ion-col class="ion-text-right color-2b3a4e">
            <span class="material-icons close-icon" (click)="onDisabledCreationLocation()">close</span>
         </ion-col>
@@ -27,6 +23,10 @@
             <ion-button class="button-main--light" (click)="onRemoveResult()">
                 <span class="material-icons">restart_alt</span> Effacer
             </ion-button>
+        </ion-col>
+
+        <ion-col size="12">
+            <span class="text-info--8A94A3">À vol d'oiseau</span>
         </ion-col>
     </ion-row>
 

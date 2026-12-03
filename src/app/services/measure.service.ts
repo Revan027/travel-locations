@@ -1,9 +1,10 @@
 import { Injectable, signal } from '@angular/core';
 import { MeasureMap, UnitDistance } from '../models/MeasureMap';
 import { MapService } from './map.service';
-import { LatLng, Marker } from 'leaflet';
+import { Canvas, LatLng, Marker, Polyline } from 'leaflet';
 import { MarkerFactoryService } from './marker-factory.service';
-
+import * as L from 'leaflet';
+import { LineString, MultiLineString } from 'geojson';
 
 @Injectable({
   providedIn: 'root',
@@ -17,26 +18,25 @@ export class MeasureService {
   measureResult = this._measureResult.asReadonly();
 
   private measureMarkers: Marker<any>[] = [];
+  private line?: Polyline<LineString | MultiLineString, any>;
 
   constructor(private mapService: MapService, private markerFactoryService: MarkerFactoryService) {}
 
   init(){
     this.setIsActiveModuleMeasure(true);
-
     this.initClickListener();
   }
 
   close(){
     this.reset();
-
     this.removeClickListener();
-
     this.setIsActiveModuleMeasure(false);
   }
 
   reset(){
     this.setMeasureResult(new MeasureMap());
     this.removeMarker();
+    this.removeLine();
   }
 
   private initClickListener(){
@@ -44,10 +44,8 @@ export class MeasureService {
       const latLng = new LatLng(e.latlng.lat, e.latlng.lng);
 
       this.setCoordinate(latLng);
-
       this.addMarker(latLng);
-
-      // si on a bien le flux des coordonné on calcul la distance
+      this.addLine();
       this.calculateDistance();
     });
   }
@@ -66,14 +64,23 @@ export class MeasureService {
       if(distance > 0 && distance >= 1000 ){ // convertit en kilomètre sinon en mètre
         distance = distance / 1000; 
 
-        unit = "km"
+        unit = "km";
       }
       else{
-        unit = "m"
+        unit = "m";
       }
     }
 
     this.updateDistanceMeasurResult(distance, unit);
+  }
+
+  updateDistanceMeasurResult(distance: number | undefined, unit: UnitDistance | undefined){
+    this._measureResult.update((item) => {
+      item.distance = distance; 
+      item.unitDistance = unit; 
+
+      return item;
+    });
   }
 
   isMeasureCompleted(){
@@ -100,6 +107,27 @@ export class MeasureService {
     this.measureMarkers.push(marker);
 
     marker.addTo(this.mapService.getMap());
+  }
+
+  private addLine(){
+    if(this.isMeasureCompleted()){
+      this.line = L.polyline([this._measureResult()?.startCoordinate as LatLng, this._measureResult()?.endCoordinate as LatLng], {
+          color: '#f4a261',
+          weight: 4,
+          opacity: 0.85,
+          smoothFactor: 1,
+          dashArray: '10, 10', // 1px de trait, 10px d'espace
+          lineCap: 'round',
+        }).addTo(this.mapService.getMap())
+    }
+    else{
+      this.removeLine();
+    }
+  }
+
+  private removeLine(){
+    this.line?.remove();
+    this.line = undefined;
   }
 
   private getCoordinateLetter(){
@@ -137,14 +165,5 @@ export class MeasureService {
 
   setMeasureResult(value: MeasureMap ){
     this._measureResult.set({...value});
-  }
-
-  updateDistanceMeasurResult(distance: number | undefined, unit: UnitDistance | undefined){
-    this._measureResult.update((item) => {
-      item.distance = distance; 
-      item.unitDistance = unit; 
-
-      return item;
-    });
   }
 }
