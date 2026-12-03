@@ -154,7 +154,17 @@ ion-popover{
   .leaflet-tile {
     border: 0px solid transparent;
   }
-  
+  .info-marker{
+    display: inline-block;
+    text-wrap: nowrap;
+    position: absolute;
+    top: 5px;
+    left: 35px;
+    background: white;
+    border-radius: 10px;
+    padding: 5px 10px;
+  }
+
   .cluster-marker{ 
     display: flex;
     padding: 4px;

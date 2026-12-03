@@ -45,7 +45,7 @@ export class MapPage {
     this.user = this.authService.user;
     this.position = this.geolocalisationService.position;
     this.islocatingUsers = this.mapService.islocatingUsers; 
-    this.isActiveModuleMeasure = this.measureService.isActiveModuleMeasure;
+    this.isActiveModuleMeasure = this.mapService.isActiveModuleMeasure;
 
     // abonnement au changement de lieux
     this.locationService.locationsChanged$

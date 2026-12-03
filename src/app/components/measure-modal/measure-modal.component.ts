@@ -2,6 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { Component, Signal } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { MeasureMap } from 'src/app/models/MeasureMap';
+import { MapService } from 'src/app/services/map.service';
 import { MeasureService } from 'src/app/services/measure.service';
 
 
@@ -16,8 +17,8 @@ export class MeasureModalComponent {
   isActiveModuleMeasure: Signal<boolean | undefined>;
   measureResult: Signal<MeasureMap>;
 
-  constructor(private measureService: MeasureService) {
-    this.isActiveModuleMeasure = this.measureService.isActiveModuleMeasure;
+  constructor(private measureService: MeasureService, private mapService: MapService) {
+    this.isActiveModuleMeasure = this.mapService.isActiveModuleMeasure;
     this.measureResult = this.measureService.measureResult;
   }
 

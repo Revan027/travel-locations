@@ -1,6 +1,10 @@
 <div class="measure-modal" [class.hide]="isActiveModuleMeasure() == undefined" [class.open]="isActiveModuleMeasure()" [class.close]="isActiveModuleMeasure() == false">
-    <ion-row class="ion-align-items-center">
-         <ion-col class="ion-text-right color-2b3a4e">
+    <ion-row class="ion-margin-bottom ion-align-items-center">
+        <ion-col>
+            <div class="title">Mesurer une distance</div>
+        </ion-col>
+        
+        <ion-col class="ion-text-right color-2b3a4e" size="auto">
            <span class="material-icons close-icon" (click)="onDisabledCreationLocation()">close</span>
         </ion-col>
     </ion-row>

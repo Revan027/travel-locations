@@ -21,7 +21,9 @@ import { Cluster, ClusterMap } from '../models/Cluster';
 export class MapService {
 
     _islocatingUsers = signal<boolean>(false);
-
+    _isActiveModuleMeasure = signal<boolean | undefined>(undefined); 
+    
+    isActiveModuleMeasure = this._isActiveModuleMeasure.asReadonly();
     islocatingUsers = this._islocatingUsers.asReadonly();
 
     readonly clusters: Signal<Cluster[]>;
@@ -228,7 +230,7 @@ export class MapService {
         this.updateMapDisplay();
     }
 
-    private async updateMapDisplay(){
+    async updateMapDisplay(){
         const zoom = this.map.getZoom();
 
         this.getVisibilitiesCluster();
@@ -377,8 +379,9 @@ export class MapService {
     }
 
     private drawLocations(locationMap: LocationMap){
-        const marker = this.markerFactoryService.buildLocationMarker(locationMap);
+        const marker = this.markerFactoryService.buildLocationMarker(locationMap, this.isActiveModuleMeasure());
         locationMap.marker = marker;
+
         marker.addTo(this.map);
     }
 
@@ -394,7 +397,7 @@ export class MapService {
             });
     }
 
-    private resetClusters(){
+    resetClusters(){
         this.invisibleClusters.map((cluster) => {
             cluster.subClusterLayer?.remove();
             cluster.subClusterLayer = undefined;
@@ -470,4 +473,8 @@ export class MapService {
     setIslocatingUsers(value: boolean){
         this._islocatingUsers.set(value );
     }
+
+    setIsActiveModuleMeasure(value: boolean){
+        this._isActiveModuleMeasure.set(value);
+    }  
 }

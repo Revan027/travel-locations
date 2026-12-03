@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { MeasureMap, UnitDistance } from '../models/MeasureMap';
 import { MapService } from './map.service';
-import { Canvas, LatLng, Marker, Polyline } from 'leaflet';
+import { LatLng, Marker, Polyline } from 'leaflet';
 import { MarkerFactoryService } from './marker-factory.service';
 import * as L from 'leaflet';
 import { LineString, MultiLineString } from 'geojson';
@@ -11,10 +11,8 @@ import { LineString, MultiLineString } from 'geojson';
 })
 export class MeasureService {
   
-  _isActiveModuleMeasure = signal<boolean | undefined>(undefined); 
   _measureResult = signal<MeasureMap>(new MeasureMap());
 
-  isActiveModuleMeasure = this._isActiveModuleMeasure.asReadonly();
   measureResult = this._measureResult.asReadonly();
 
   private measureMarkers: Marker<any>[] = [];
@@ -22,15 +20,20 @@ export class MeasureService {
 
   constructor(private mapService: MapService, private markerFactoryService: MarkerFactoryService) {}
 
-  init(){
-    this.setIsActiveModuleMeasure(true);
+  async init(){
+    this.mapService.setIsActiveModuleMeasure(true);
+
+    await this.resetMapDisplay();
     this.initClickListener();
   }
 
-  close(){
+  async close(){
     this.reset();
     this.removeClickListener();
-    this.setIsActiveModuleMeasure(false);
+
+    this.mapService.setIsActiveModuleMeasure(false);
+
+    await this.resetMapDisplay();
   }
 
   reset(){
@@ -39,8 +42,15 @@ export class MeasureService {
     this.removeLine();
   }
 
+  private async resetMapDisplay(){
+    // le fait de reset les icones etc de la map permet de gérer ou non les events succeptible de poser soucis avec le module
+    this.mapService.resetClusters()
+    await this.mapService.updateMapDisplay();
+  }
+
   private initClickListener(){
     this.mapService.getMap().on('click', (e: L.LeafletMouseEvent) => {
+
       const latLng = new LatLng(e.latlng.lat, e.latlng.lng);
 
       this.setCoordinate(latLng);
@@ -157,10 +167,6 @@ export class MeasureService {
     }
 
     this.setMeasureResult(measureResult);
-  }
-
-  setIsActiveModuleMeasure(value: boolean){
-    this._isActiveModuleMeasure.set(value);
   }
 
   setMeasureResult(value: MeasureMap ){
