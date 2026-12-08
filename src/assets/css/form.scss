@@ -1,97 +1,59 @@
 @use './font' as f; 
 
 
+
 ion-button.button-main,
-ion-button.button-main--light {
-    @include f.text-btn;
-    --background: linear-gradient(135deg, var(--color-f4a261), var(--color-e05e2f));
-    --background-hover: var(--color-e05e2f);
-    --background-activated: var(--color-f4a261);
-    --background-focused: var(--color-f4a261);
-
-    --color: white;
-
-    --border-radius: 10px;
-    --border-style: none;
-
-    --box-shadow: var(--color-box-shadow);
-
-    --padding-start: 20px;
-    --padding-end: 20px;
-    --padding-top: 20px;
-    --padding-bottom: 20px;
-    text-transform: uppercase; 
-}
-
-ion-button.button-main--light{ 
-   @include f.text-btn-light;
-    --padding-start: 8px;
-    --padding-end: 8px;
-    --padding-top: 8px;
-    --padding-bottom: 8px;
-}
-
-ion-button.button-secondary--light,
-ion-button.button-empty--light.active,
-ion-button.button-white--light.active {
-    @include f.text-btn;
+ion-button.button-empty.active,
+ion-button.button-white.active {
+    @include f.text-btn-light;
     --background: var(--color-0a1c30d9g);
     --background-hover: var(--color-0a1c30d);
     --background-activated: var(--color-0a1c30);
     --background-focused: var(--color-0a1c30);
-
     --color: white;
-
     --border-radius: 10px;
     --border-style: none;
-
     --box-shadow: 0 1px 3px rgba(0,0,0,.08);
-
-    --padding-start: 8px;
-    --padding-end: 8px;
-    --padding-top: 8px;
-    --padding-bottom: 8px;
-    text-transform: uppercase; 
+    text-transform: uppercase;  
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
 }
 
-ion-button.button-empty--light {
+
+ion-button.button-empty {
     @include f.text-btn-light;
     --background: transparent;
     --background-hover: transparent;
     --background-activated: transparent;
     --background-focused: transparent;
-
     --color: var(--color-8A94A3);
-
     --box-shadow: none; 
     --border-radius: 10px;
     --border-style: none;
-
-    --padding-start: 8px;
-    --padding-end: 8px;
-    --padding-top: 8px;
-    --padding-bottom: 8px;
     text-transform: uppercase; 
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
 }
 
-ion-button.button-white--light {
+ion-button.button-white {
     @include f.text-btn-light;
     --background: white;
     --background-hover: white;
     --background-activated: white;
     --background-focused: white;
-
     --color: var(--color-0a1c30d9g); 
     --border-radius: 10px;
     --border-style: none;
-
     --box-shadow: 0 1px 3px rgba(0,0,0,.08);
-
-    --padding-start: 8px;
-    --padding-end: 8px;
-    --padding-top: 8px;
-    --padding-bottom: 8px;
     text-transform: uppercase; 
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
 }
 
 ion-button.rounded{
@@ -100,12 +62,23 @@ ion-button.rounded{
 }
 
 ion-fab-button{
- --background: linear-gradient(145deg, var(--color-f4a261), var(--color-e05e2f));
- --box-shadow: 0 4px 20px var(--color-f4a261-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    --background: white;
+    --box-shadow: 5px 1px 3px rgba(0,0,0,.08);
+}
+
+ion-fab-button.btn-2b3a4e{
+    --background: var(--color-2b3a4e);
+    -color: white
+}
+
+ion-fab-button{
+    ion-icon{
+        --ionicon-stroke-width: 58px; /* 32px par défaut */
+    }
 }
 
 ion-fab-button.fab-button-disabled{
-  opacity: 0.5;
+    opacity: 0.5;
 }
 
 ion-label{

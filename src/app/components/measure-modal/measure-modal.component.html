@@ -1,0 +1,75 @@
+<div class="measure-modal" [class.hide]="isActiveModuleMeasure() == undefined" [class.open]="isActiveModuleMeasure()" [class.close]="isActiveModuleMeasure() == false">
+    <ion-row class="ion-margin-bottom ion-align-items-center">
+        <ion-col>
+            <div class="title">Mesurer une distance</div>
+        </ion-col>
+        
+        <ion-col class="ion-text-right color-2b3a4e" size="auto">
+           <span class="material-icons close-icon" (click)="onDisabledCreationLocation()">close</span>
+        </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-margin-bottom ion-align-items-center">
+        <ion-col size="6">
+            <span class="large-unit">
+                @if(measureResult().distance == undefined){
+                    -
+                }
+                @else{
+                    {{(measureResult().distance == undefined ? "-" : measureResult().distance ) | number:'1.1-1' }}
+                }
+
+                {{measureResult().unitDistance}}
+            </span>
+        </ion-col>
+
+        <ion-col class="ion-text-right" size="6">
+            <ion-button class="button-main" (click)="onRemoveResult()">
+                <span class="material-icons">restart_alt</span> Effacer
+            </ion-button>
+        </ion-col>
+
+        <ion-col size="12">
+            <span class="text-info--8A94A3">À vol d'oiseau</span>
+        </ion-col>
+    </ion-row>
+
+    <ion-row>
+        <ion-col size="12" class="measure-step ion-margin-bottom">
+            <ion-row class="ion-align-items-center">
+                <ion-col size="auto">
+                    <div class="measure-step-badge--d65d2c">A</div>
+                </ion-col>
+
+                <ion-col>
+                    @if(measureResult().startCoordinate == undefined && measureResult().endCoordinate == undefined){
+                        <span class="meta-data">Touchez la carte</span>
+                    }
+                    @else {
+                        <span class="meta-data">{{measureResult().startCoordinate?.lat}} <br/> {{measureResult().startCoordinate?.lng}}</span>
+                    }                
+                </ion-col>
+             </ion-row>
+        </ion-col>
+
+        <ion-col size="12" class="measure-step">
+            <ion-row class="ion-align-items-center">
+                <ion-col size="auto">
+                    <div class="measure-step-badge">B</div>
+                </ion-col>
+
+                <ion-col>
+                    @if(measureResult().startCoordinate == undefined && measureResult().endCoordinate == undefined){
+                        <span class="meta-data">En attente du point A</span>
+                    }
+                    @else if(measureResult().startCoordinate != undefined && measureResult().endCoordinate == undefined){
+                        <span class="meta-data">Touchez la carte</span>
+                    }
+                    @else {
+                        <span class="meta-data">{{measureResult().endCoordinate?.lat}} <br/> {{measureResult().endCoordinate?.lng}}</span>
+                    }
+                </ion-col>
+            </ion-row>        
+        </ion-col>
+    </ion-row>
+</div>
