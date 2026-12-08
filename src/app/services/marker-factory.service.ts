@@ -120,7 +120,7 @@ export class MarkerFactoryService {
           <div class="location-card-footer ion-text-center">
             <ion-button class="button-main btn-see-location" [strong]="true">Voir la fiche</ion-button>
           </div>
-        </div>`, { maxWidth: 350, className: "location-popup", autoPanPadding: [50, 80] });
+        </div>`, { maxWidth: 320, className: "location-popup", autoPanPadding: [50, 80] });
     }
 
     return marker;
@@ -128,7 +128,7 @@ export class MarkerFactoryService {
 
   buildNewLocationMarker(position: Position){
     const newLocationIcon = L.divIcon({
-        html: '<ion-icon name="location"></ion-icon> <span class="info-marker meta-data">Clique ici</span>',
+        html: '<ion-icon name="location"></ion-icon> <span class="info-marker meta-data">Cliquer ici</span>',
         iconAnchor: [16, 32],
         popupAnchor: [0, -32],
         className: 'custom-marker new-location'
